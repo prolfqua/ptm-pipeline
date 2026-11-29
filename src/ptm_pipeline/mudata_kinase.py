@@ -152,7 +152,7 @@ def enrich(input_file: Path, assignments: Path, output: Path, *, threads: int = 
 
 
 def _write_gsea_document(output: Path, document: dict[str, Any]) -> None:
-    """Write a GSEA result document gzipped, as protsea::read_gsea_json() reads it."""
+    """Write a GSEA result document gzipped, as protseaR::read_gsea_json() reads it."""
     output.parent.mkdir(parents=True, exist_ok=True)
     descriptor, temporary = tempfile.mkstemp(prefix=".ptm-gsea-", suffix=".json.gz", dir=output.parent)
     os.close(descriptor)

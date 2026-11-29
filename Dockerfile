@@ -19,7 +19,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # The R packages come through prophosqua: its Imports and Suggests (the
 # reports need the suggested ones) and the Remotes of prophosqua and its
-# dependencies, which pin prolfqua, prolfquapp, protsea, fgczQuartoTemplate and
+# dependencies, which pin prolfqua, prolfquapp, protseaR, fgczQuartoTemplate and
 # wolski/anndataR to GitHub.
 # pak cannot replace itself during an install, and prophosqua's suggested
 # devtools needs a newer pak than the base image has, so pak is updated first.
