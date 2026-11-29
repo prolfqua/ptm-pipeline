@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 from ptm_pipeline import mudata_values
+from ptm_pipeline.mea_document import mea_document
 
 app = cyclopts.App(help=__doc__)
 
@@ -145,7 +146,7 @@ def enrich(input_file: Path, assignments: Path, output: Path, *, threads: int = 
             permutation_num=int(settings["permutations"]),
             threads=threads,
         )
-        serialized = fitted.to_gsea_result_data(contrast)
+        serialized = mea_document(fitted, contrast)
         gsea_document["data"].update(serialized["data"])
         gsea_document["rank_lists"].update(serialized["rank_lists"])
     _write_gsea_document(output, gsea_document)
